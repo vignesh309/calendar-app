@@ -1,0 +1,26 @@
+/* --- MINIMAL APP RESET --- */
+/* This file gets out of the way so App.css can do the heavy lifting */
+
+:root {
+  font-family: "Outfit", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  /* Hides the default browser scrollbar to keep it looking like an app */
+  overflow: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex; /* Helps the child components stretch perfectly */
+}
