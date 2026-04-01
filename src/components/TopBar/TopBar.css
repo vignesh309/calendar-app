@@ -3,28 +3,58 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 30px;
+  padding-top: 10px; /* Gives it a little breathing room from the top edge */
 }
 
 .top-bar-left {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 20px;
 }
 
 .top-bar-left h1 {
   margin: 0;
   font-size: 1.8rem;
   font-weight: 600;
+  color: #151515; /* Deep dark text */
+  min-width: 220px;
+  letter-spacing: -0.5px; /* Makes your new Outfit font look incredibly sleek */
 }
 
+/* 1. Apply the animation to the new class */
+.month-slide-animation {
+  /* 0.3s duration, using a custom cubic-bezier for a "snappy but smooth" feel */
+  animation: slideFadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* 2. Define the exact movement */
+@keyframes slideFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px); /* Starts slightly above */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* Settles into its perfect natural position */
+  }
+}
+
+/* The black "Today" pill button */
 .today-btn {
-  background-color: #111;
-  color: white;
+  background-color: #151515;
+  color: #fff;
   border: none;
   padding: 6px 16px;
   border-radius: 20px;
   cursor: pointer;
-  font-weight: bold;
+  font-weight: 500;
+  font-size: 0.85rem;
+  font-family: inherit; /* Forces it to use your new Outfit font */
+}
+
+.main-nav-arrows {
+  display: flex;
+  gap: 15px;
 }
 
 .main-nav-arrows button {
@@ -33,8 +63,12 @@
   font-size: 1.2rem;
   cursor: pointer;
   color: #555;
-  padding: 0 8px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
 .main-nav-arrows button:disabled {
   opacity: 0.3;
   cursor: not-allowed;
@@ -46,35 +80,45 @@
   align-items: center;
 }
 
+/* The glassy container for Month/Week/Day */
 .view-toggle {
   display: flex;
-  background-color: rgba(255, 255, 255, 0.5);
-  border-radius: 20px;
-  padding: 4px;
+  background-color: rgba(255, 255, 255, 0.4); /* Semi-transparent white */
+  border-radius: 30px;
+  padding: 4px; /* The gap between the container and the buttons */
+  -webkit-backdrop-filter: blur(5px); /* Adds Safari support */
+  backdrop-filter: blur(5px); /* Adds a subtle frosted glass effect */
 }
 
 .view-toggle button {
   background: none;
   border: none;
-  padding: 6px 16px;
-  border-radius: 16px;
+  padding: 6px 20px;
+  border-radius: 20px;
   cursor: pointer;
-  color: #555;
+  color: #666;
   font-weight: 500;
+  font-size: 0.85rem;
+  font-family: inherit;
+  transition: all 0.2s ease; /* Smooth fade when clicking */
 }
 
+/* The active state (Month) */
 .view-toggle button.active {
-  background-color: white;
-  color: black;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  background-color: #ffffff;
+  color: #151515;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Soft drop shadow */
 }
 
+/* The black "Sync" pill button */
 .join-btn {
-  background-color: #111;
+  background-color: #151515;
   color: white;
   border: none;
   padding: 8px 24px;
   border-radius: 20px;
   cursor: pointer;
-  font-weight: bold;
+  font-weight: 500;
+  font-size: 0.9rem;
+  font-family: inherit;
 }

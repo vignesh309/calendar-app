@@ -1,4 +1,36 @@
+import { useState } from "react"; // 1. Import useState
 import "./Sidebar.css";
+
+// A simple, reusable SVG component for your icons
+const Icon = ({
+  direction = "down",
+  size = 18,
+}: {
+  direction?: "up" | "down" | "left" | "right";
+  size?: number;
+}) => {
+  const paths = {
+    up: "m18 15-6-6-6 6",
+    down: "m6 9 6 6 6-6",
+    left: "m15 18-6-6 6-6",
+    right: "m9 18 6-6-6-6",
+  };
+
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={paths[direction]} />
+    </svg>
+  );
+};
 
 const shortWeekdays = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 const months = [
@@ -29,7 +61,10 @@ export default function Sidebar({
   onPrev,
   onNext,
 }: SidebarProps) {
-  // Logic to generate the mini-calendar numbers
+  // 2. Add state for the toggles (default to true so they start open)
+  const [isCalendarsOpen, setIsCalendarsOpen] = useState(true);
+  const [isCategoriesOpen, setIsCategoriesOpen] = useState(true);
+
   const daysInMonth = new Date(year, currentMonth + 1, 0).getDate();
   let firstDay = new Date(year, currentMonth, 1).getDay();
   firstDay = firstDay === 0 ? 6 : firstDay - 1;
@@ -39,17 +74,20 @@ export default function Sidebar({
 
   return (
     <aside className="custom-sidebar">
-      {/* NEW: Scrollable wrapper */}
       <div className="sidebar-scroll-area">
-        {/* 1. MINI CALENDAR */}
+        {/* 1. MINI CALENDAR (Unchanged) */}
         <div className="mini-calendar">
           <div className="mini-header">
             <h3>
               {months[currentMonth]} {year}
             </h3>
             <div className="mini-arrows">
-              <button onClick={onPrev}>&lt;</button>
-              <button onClick={onNext}>&gt;</button>
+              <button onClick={onPrev} className="icon-btn">
+                <Icon direction="left" size={16} />
+              </button>
+              <button onClick={onNext} className="icon-btn">
+                <Icon direction="right" size={16} />
+              </button>
             </div>
           </div>
           <div className="mini-grid-headers">
@@ -74,60 +112,63 @@ export default function Sidebar({
 
         {/* 2. MY CALENDARS */}
         <div className="sidebar-section">
-          <div className="section-header">
+          {/* Make the header clickable and toggle the state */}
+          <div
+            className="section-header"
+            onClick={() => setIsCalendarsOpen(!isCalendarsOpen)}
+          >
             <h4>My Calendars</h4>
-            <span className="icon">v</span>
+            <span className="icon-wrap">
+              {/* Change icon direction based on state */}
+              <Icon direction={isCalendarsOpen ? "up" : "down"} size={14} />
+            </span>
           </div>
-          <ul className="custom-checkbox-list">
-            <li>
-              <label>
-                <input type="checkbox" defaultChecked />
-                <span className="checkmark"></span>
-                Tamil Months
-              </label>
-            </li>
-            <li>
-              <label>
-                <input type="checkbox" defaultChecked />
-                <span className="checkmark"></span>
-                Nakshatra
-              </label>
-            </li>
-            <li>
-              <label>
-                <input type="checkbox" />
-                <span className="checkmark"></span>
-                Tithi
-              </label>
-            </li>
-          </ul>
-        </div>
-
-        {/* 3. FAVORITES */}
-        <div className="sidebar-section">
-          <div className="section-header">
-            <h4>Favorites</h4>
-            <span className="icon">&gt;</span>
+          {/* Wrap the list in an animated container */}
+          <div
+            className={`collapsible-content ${isCalendarsOpen ? "open" : ""}`}
+          >
+            <ul className="custom-checkbox-list">
+              <li>
+                <label>
+                  <input type="checkbox" defaultChecked />
+                  <span className="checkmark"></span>
+                  Tamil Months
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox" defaultChecked />
+                  <span className="checkmark"></span>
+                  Nakshatra
+                </label>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* 4. CATEGORIES */}
+        {/* 3. CATEGORIES */}
         <div className="sidebar-section">
-          <div className="section-header">
+          <div
+            className="section-header"
+            onClick={() => setIsCategoriesOpen(!isCategoriesOpen)}
+          >
             <h4>Categories</h4>
-            <span className="icon">v</span>
+            <span className="icon-wrap">
+              <Icon direction={isCategoriesOpen ? "up" : "down"} size={14} />
+            </span>
           </div>
-          <ul className="category-list">
-            <li>
-              <span className="dot work"></span> Govt Holidays
-            </li>
-            <li>
-              <span className="dot personal"></span> Personal
-            </li>
-            <li>
-              <span className="dot education"></span> Festivals
-            </li>
-          </ul>
+          <div
+            className={`collapsible-content ${isCategoriesOpen ? "open" : ""}`}
+          >
+            <ul className="category-list">
+              <li>
+                <span className="dot work"></span> Govt Holidays
+              </li>
+              <li>
+                <span className="dot personal"></span> Personal
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </aside>

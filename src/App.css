@@ -1,22 +1,27 @@
 :root {
-  --bg-color: #f7ede2;
+  /* 1. A warmer, richer sand color instead of pale beige */
+  --bg-color: #e6d8c3;
   --sidebar-bg: #111111;
   --sidebar-text: #ffffff;
   --sidebar-text-muted: #888888;
 
+  /* 2. Cranked up saturation on the pastel gradient */
   --main-bg-gradient: linear-gradient(
     135deg,
-    #e3f9ba 0%,
-    #f4f0ff 50%,
-    #eaf2fb 100%
+    #cbee78 0%,
+    /* A brighter, slightly deeper lime */ #c4afec 50%,
+    /* A punchier, more saturated purple */ #a9c9e9 100% /* A clear sky blue */
   );
+
   --cell-bg: #ffffff;
-  --cell-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+
+  /* 3. Slightly deeper shadow for contrast */
+  --cell-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
 
   --primary-purple: #cbb4f6;
   --primary-green: #d1f386;
   --primary-blue: #d4e8f9;
-  --text-dark: #333333;
+  --text-dark: #222222;
 }
 
 body {

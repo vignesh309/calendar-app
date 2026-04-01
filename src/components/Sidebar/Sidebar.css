@@ -1,23 +1,23 @@
 /* Main Sidebar Container */
 .custom-sidebar {
-  width: 250px; /* Slightly narrower */
+  width: 250px;
   background-color: #151515;
   color: #ffffff;
   border-radius: 24px;
-  padding: 20px 10px 20px 20px; /* Less padding on right to make room for scrollbar */
+  padding: 20px 10px 20px 20px;
   display: flex;
   flex-direction: column;
-  height: 100%; /* Take full height of parent */
+  height: 100%;
   box-sizing: border-box;
 }
 
 /* Scrollable Area inside Sidebar */
 .sidebar-scroll-area {
   overflow-y: auto;
-  padding-right: 10px; /* Space between content and scrollbar */
+  padding-right: 10px;
   display: flex;
   flex-direction: column;
-  gap: 25px; /* Slightly tighter gap */
+  gap: 25px;
 }
 
 /* Custom Thin Scrollbar */
@@ -32,6 +32,29 @@
   border-radius: 10px;
 }
 
+/* Sidebar.css Additions */
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease;
+}
+
+.icon-btn:active {
+  transform: scale(0.9);
+}
+
+.icon-wrap {
+  color: #888;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s ease;
+}
+
+.section-header:hover .icon-wrap {
+  color: #fff;
+}
+
 /* --- 1. MINI CALENDAR --- */
 .mini-header {
   display: flex;
@@ -42,8 +65,14 @@
 
 .mini-header h3 {
   margin: 0;
-  font-size: 0.95rem; /* Reduced font size */
+  font-size: 0.95rem;
   font-weight: 600;
+}
+
+.mini-arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .mini-arrows button {
@@ -65,7 +94,7 @@
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
   gap: 6px 0;
-  font-size: 0.75rem; /* Reduced font size */
+  font-size: 0.75rem;
 }
 
 .mini-grid-headers {
@@ -74,7 +103,7 @@
 }
 
 .mini-day {
-  width: 24px; /* Smaller circles */
+  width: 24px;
   height: 24px;
   display: flex;
   align-items: center;
@@ -94,7 +123,7 @@
   font-weight: bold;
 }
 
-/* --- 2 & 3 & 4. SECTIONS (Accordions) --- */
+/* --- 2 & 3. SECTIONS (Accordions) --- */
 .sidebar-section {
   display: flex;
   flex-direction: column;
@@ -110,7 +139,7 @@
 
 .section-header h4 {
   margin: 0;
-  font-size: 0.85rem; /* Reduced font size */
+  font-size: 0.85rem;
   font-weight: 500;
   color: #eee;
 }
@@ -120,27 +149,32 @@
   font-size: 0.75rem;
 }
 
-/* --- CUSTOM CHECKBOXES --- */
+/* --- CUSTOM MODERN CHECKBOXES --- */
 .custom-checkbox-list {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .custom-checkbox-list label {
   display: flex;
   align-items: center;
+  gap: 10px;
   cursor: pointer;
-  font-size: 0.8rem; /* Reduced font size */
+  font-size: 0.85rem;
   color: #bbb;
-  position: relative;
-  padding-left: 24px; /* Reduced to match smaller checkbox */
+  user-select: none;
+  transition: color 0.2s ease;
 }
 
-.custom-checkbox-list input {
+.custom-checkbox-list label:hover {
+  color: #ffffff;
+}
+
+.custom-checkbox-list input[type="checkbox"] {
   position: absolute;
   opacity: 0;
   cursor: pointer;
@@ -148,40 +182,52 @@
   width: 0;
 }
 
-.checkmark {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 14px; /* Smaller checkbox */
-  width: 14px;
+.custom-checkbox-list .checkmark {
+  width: 16px;
+  height: 16px;
   background-color: transparent;
   border: 1.5px solid #555;
-  border-radius: 4px;
+  border-radius: 50%; /* <--- Changed from 4px to 50% */
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.custom-checkbox-list label:hover input ~ .checkmark {
+  border-color: #777;
 }
 
 .custom-checkbox-list input:checked ~ .checkmark {
-  background-color: #3b82f6;
-  border-color: #3b82f6;
+  background-color: #d1f386;
+  border-color: #d1f386;
 }
 
-.checkmark:after {
+.custom-checkbox-list .checkmark::after {
   content: "";
   position: absolute;
   display: none;
-}
-
-.custom-checkbox-list input:checked ~ .checkmark:after {
-  display: block;
-}
-
-.custom-checkbox-list .checkmark:after {
-  left: 4px;
-  top: 1px;
+  left: 5px; /* Nudged over slightly */
+  top: 2px; /* Nudged down slightly */
   width: 3px;
   height: 7px;
-  border: solid white;
+  border: solid #000;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
+}
+
+.custom-checkbox-list input:checked ~ .checkmark::after {
+  display: block;
+  animation: checkPop 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes checkPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(45deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
 }
 
 /* --- CATEGORY DOTS --- */
@@ -198,21 +244,45 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.8rem; /* Reduced font size */
+  font-size: 0.8rem;
   color: #bbb;
 }
 
 .dot {
-  width: 6px; /* Smaller dots */
+  width: 6px;
   height: 6px;
   border-radius: 50%;
 }
+
 .dot.work {
   background-color: #cbb4f6;
 }
+
 .dot.personal {
   background-color: #d1f386;
 }
+
 .dot.education {
   background-color: #d4e8f9;
+}
+
+/* --- ACCORDION ANIMATIONS --- */
+
+/* The wrapper that handles the smooth sliding */
+.collapsible-content {
+  display: grid;
+  grid-template-rows: 0fr; /* Collapsed state */
+  transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* The open state expands the grid */
+.collapsible-content.open {
+  grid-template-rows: 1fr;
+}
+
+/* Hide the overflow of the list inside so it doesn't poke out while animating */
+.collapsible-content > ul {
+  overflow: hidden;
+  /* Add a tiny bit of padding to the top so it breathes when open */
+  padding-top: 4px;
 }
